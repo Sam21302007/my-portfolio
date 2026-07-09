@@ -1,0 +1,134 @@
+import { useState } from 'react'
+import './App.css'
+
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+]
+
+function App() {
+  const [activePage, setActivePage] = useState('home')
+
+  const skills = ['React', 'Node.js', 'Express.js', 'MongoDB', 'Flask', 'Oracle SQL', 'C', 'JavaScript', 'HTML & CSS']
+
+  const projects = [
+    {
+      title: 'Surplus Food Distribution System',
+      description: 'A MERN stack website concept and system architecture designed for a hackathon to manage surplus food.',
+    },
+    {
+      title: 'DBMS Reservation System',
+      description: 'A comprehensive web application built with a Flask backend and an Oracle SQL database featuring complex relational queries.',
+    },
+    {
+      title: 'Memory Allocation Simulator',
+      description: 'An Operating Systems Laboratory project and formal report focused on implementing memory allocation in C.',
+    },
+  ]
+
+  return (
+    <div className="app-shell">
+      <nav className="topbar">
+        <div className="brand">[Your Name]</div>
+        <div className="nav-links">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={activePage === item.id ? 'nav-btn active' : 'nav-btn'}
+              onClick={() => setActivePage(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <main className="page-content">
+        {activePage === 'home' && (
+          <section className="page home-page">
+            <div className="hero-card">
+              <p className="eyebrow">Hello, I’m</p>
+              <h1>[Your Name]</h1>
+              <h2>Second-Year CS Engineering Student & Full-Stack Developer</h2>
+              <p>
+                I build robust web applications, manage complex databases, and design system architectures that solve real-world problems.
+              </p>
+              <div className="actions">
+                <button type="button" onClick={() => setActivePage('projects')}>
+                  View Projects
+                </button>
+                <button type="button" onClick={() => setActivePage('contact')}>
+                  Contact Me
+                </button>
+              </div>
+            </div>
+            <div className="info-grid">
+              <div className="info-card">
+                <h3>What I Do</h3>
+                <p>Build responsive web apps and craft clean, scalable solutions.</p>
+              </div>
+              <div className="info-card">
+                <h3>Core Strength</h3>
+                <p>Strong in frontend development, backend logic, and database systems.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {activePage === 'about' && (
+          <section className="page">
+            <h2>About Me</h2>
+            <p>
+              I am a second-year Computer Science engineering student who enjoys turning ideas into practical web applications.
+              My interests lie in full-stack development, database design, and engineering solutions that are both functional and user-friendly.
+            </p>
+            <p>
+              I am passionate about learning new technologies, solving real-world problems, and creating experiences that make a positive impact.
+            </p>
+          </section>
+        )}
+
+        {activePage === 'skills' && (
+          <section className="page">
+            <h2>Skills</h2>
+            <div className="chip-list">
+              {skills.map((skill) => (
+                <span key={skill} className="chip">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {activePage === 'projects' && (
+          <section className="page">
+            <h2>Selected Projects</h2>
+            <div className="project-grid">
+              {projects.map((project) => (
+                <article key={project.title} className="card">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {activePage === 'contact' && (
+          <section className="page contact-page">
+            <h2>Let’s work together</h2>
+            <p>Interested in collaborating or building something amazing? Reach out anytime.</p>
+            <a href="mailto:samjeyaseelan07@gma.com">samjeyaseelan07@gma.com</a>
+          </section>
+        )}
+      </main>
+    </div>
+  )
+}
+
+export default App
